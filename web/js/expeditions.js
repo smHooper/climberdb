@@ -4782,7 +4782,11 @@ class ClimberDBExpeditions extends ClimberDB {
 	checkHighestElevation(mountainCode, highestElevation) {
 		
 		const summitElevation = parseInt(this.getSummitElevation(mountainCode));
-		return parseInt(highestElevation) <= summitElevation;
+		return (
+			isNull(summitElevation) || 
+			isNull(highestElevation) ||
+			parseInt(highestElevation) <= summitElevation
+		);
 	}
 
 
